@@ -1,0 +1,22 @@
+"""One-Line Language Roast -- make.fun entry.
+
+Writes one line (<=160 characters) to $MAKEFUN_OUTPUT_DIR/entry.txt:
+a roast of TypeScript, with the punch in the last few words.
+"""
+import os
+
+LINE = "TypeScript's `any` is a confession booth: every sin I commit there is forgiven at compile time."
+
+assert 1 <= len(LINE) <= 160, "line must be 1-160 characters"
+
+
+def main():
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(LINE)
+
+
+if __name__ == "__main__":
+    main()
